@@ -545,3 +545,6 @@ if (( ZSH_HAS_TTY )); then
     /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh \
     "$HOME/.local/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" || true
 fi
+
+# Added by the Postman CLI installer
+export PATH='/Users/dsn/.local/bin':"$PATH"

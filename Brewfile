@@ -137,6 +137,9 @@ brew "stern"
 # Cloud & Infrastructure
 # -----------------------------------------------------------------------------
 
+# Automation
+brew "ansible"
+
 # Azure
 cask "azure-cli"
 brew "azure/functions/azure-functions-core-tools@4"

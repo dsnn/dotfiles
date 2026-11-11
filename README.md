@@ -30,6 +30,7 @@ Identical files are adopted automatically.
 - Shell: Zsh, Starship and Readline
 - Terminal tools: tmux, bat, lsd, bottom and htop
 - Development: Git, GitHub CLI, gh-dash, lazygit and SSH
+- Infrastructure: Ansible, Docker, Kubernetes and Terraform
 - Editors: Neovim and IdeaVim for JetBrains Rider
 
 Run a single recipe when only one configuration needs to be linked:

@@ -1,5 +1,0 @@
-interface:
-  display_name: "Retro"
-  short_description: "Improve agent workflows from evidence"
-policy:
-  allow_implicit_invocation: false

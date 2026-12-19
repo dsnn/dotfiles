@@ -16,12 +16,12 @@ default:
     @just --list --unsorted
 
 [group("core")]
-bootstrap: zsh inputrc starship git ssh tmux bat tealdeer lazygit lsd bottom htop nvim rider ai-skills
+bootstrap: zsh inputrc starship git ssh tmux bat tealdeer lazygit lsd bottom htop nvim rider
     @if [[ "{{ OS }}" == "Darwin" ]]; then just aerospace; fi
     @echo "✓ dotfiles bootstrap complete ({{ OS }})"
 
 [group("core")]
-check: ai-check _check_gh_dash _check_ideavim _check_tmux _check_nvim
+check: _check_gh_dash _check_ideavim _check_tmux _check_nvim
     @just --fmt --check --unstable
     @zsh -n "{{ DOTFILES }}/zsh/zshenv" "{{ DOTFILES }}/zsh/zprofile" "{{ DOTFILES }}/zsh/zshrc"
     @ssh -G -T -F "{{ DOTFILES }}/ssh/config" github.com >/dev/null
@@ -144,78 +144,6 @@ _link source target:
       ln -s "$source" "$target"
       printf '✓ linked: %s -> %s\n' "$target" "$source"
     fi
-
-# --------------------------------------------------
-# AI development toolkit
-# --------------------------------------------------
-
-[group("ai")]
-ai-check: ai-test
-    @"{{ DOTFILES }}/scripts/validate-ai-toolkit"
-
-[group("ai")]
-ai-test:
-    @"{{ DOTFILES }}/tests/ai-toolkit/run.sh"
-
-[group("ai")]
-ai-eval *scenarios:
-    @"{{ DOTFILES }}/scripts/eval-ai-toolkit" {{ scenarios }}
-
-[group("ai")]
-ai-skills:
-    @"{{ DOTFILES }}/scripts/ai-skills" install
-
-[group("ai")]
-ai-skills-status:
-    @"{{ DOTFILES }}/scripts/ai-skills" status
-
-[group("ai")]
-ai-skills-replace skill:
-    @"{{ DOTFILES }}/scripts/ai-skills" install --replace "{{ skill }}"
-
-[group("ai")]
-ai-skills-copy project +skills:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    read -r -a selected <<< {{ quote(skills) }}
-    for skill in "${selected[@]}"; do
-      [[ "$skill" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { printf 'error: unsafe skill name: %s\n' "$skill" >&2; exit 2; }
-    done
-    "{{ DOTFILES }}/scripts/ai-skills" copy preview --project {{ quote(project) }} "${selected[@]}"
-
-[group("ai")]
-ai-skills-copy-apply project +skills:
-    #!/usr/bin/env bash
-    set -euo pipefail
-    read -r -a selected <<< {{ quote(skills) }}
-    for skill in "${selected[@]}"; do
-      [[ "$skill" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { printf 'error: unsafe skill name: %s\n' "$skill" >&2; exit 2; }
-    done
-    "{{ DOTFILES }}/scripts/ai-skills" copy apply --yes --project {{ quote(project) }} "${selected[@]}"
-
-[group("ai")]
-ai-skills-update project:
-    @"{{ DOTFILES }}/scripts/ai-skills" update preview --project {{ quote(project) }}
-
-[group("ai")]
-ai-skills-update-apply project:
-    @"{{ DOTFILES }}/scripts/ai-skills" update apply --yes --project {{ quote(project) }}
-
-[group("ai")]
-project-preview project profile="":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    args=(preview --project '{{ project }}')
-    if [[ -n '{{ profile }}' ]]; then args+=(--profile '{{ profile }}'); fi
-    '{{ DOTFILES }}/scripts/ai-project' "${args[@]}"
-
-[group("ai")]
-project-apply project profile="":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    args=(apply --yes --project '{{ project }}')
-    if [[ -n '{{ profile }}' ]]; then args+=(--profile '{{ profile }}'); fi
-    '{{ DOTFILES }}/scripts/ai-project' "${args[@]}"
 
 # --------------------------------------------------
 # Dotfiles

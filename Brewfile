@@ -18,6 +18,9 @@ cask "codex"
 # Shell & Terminal
 # -----------------------------------------------------------------------------
 
+cask "keka"
+brew "sevenzip"
+
 brew "starship"
 brew "tmux"
 brew "sesh"
@@ -45,6 +48,7 @@ brew "jq"
 brew "yq"
 brew "tealdeer"
 brew "httpie"
+brew "rsync"
 
 
 # -----------------------------------------------------------------------------
@@ -56,7 +60,7 @@ brew "htop"
 brew "dust"
 brew "duf"
 
-cask "aerospace"
+# cask "aerospace"
 
 
 # -----------------------------------------------------------------------------
@@ -125,6 +129,7 @@ brew "sops"
 # -----------------------------------------------------------------------------
 
 brew "docker"
+brew "docker-buildx"
 brew "colima"
 brew "lazydocker"
 brew "kubectl"
@@ -143,6 +148,7 @@ brew "ansible"
 # Azure
 cask "azure-cli"
 brew "azure/functions/azure-functions-core-tools@4"
+brew "azurite"
 
 # Terraform
 brew "hashicorp/tap/terraform"

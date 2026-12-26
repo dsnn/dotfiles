@@ -18,7 +18,6 @@ cask "codex"
 # Shell & Terminal
 # -----------------------------------------------------------------------------
 
-cask "keka"
 brew "sevenzip"
 
 brew "starship"
@@ -173,3 +172,7 @@ cask "mos"
 
 # macOS power tools
 cask "vorssaint"
+
+cask "vlc"
+
+cask "keka"
